@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import ProfilePic from "../assets/profile2.jpeg";
+import ProfilePic from "../assets/profile4.png";
 import HeroNav from "./HeroNav";
 export default function Hero() {
   const CARD_HEIGHT = 420;
@@ -20,11 +20,11 @@ export default function Hero() {
           position: "absolute",
           inset: 0,
           // background: "linear-gradient(135deg, #1e3a8a, #6366f1)",
-          backgroundColor:"#6366f1",
+          backgroundColor: "#6366f1",
           clipPath: "polygon(50% 0%, 100% 0%, 100% 100%, 0% 100%)",
           zIndex: 0,
         }}
-        />
+      />
 
       <div className="container" style={{ position: "relative", zIndex: 1 }}>
 
@@ -54,7 +54,7 @@ export default function Hero() {
                   height: "100%",
 
                   objectFit: "contain", // ensures full image is visible
-      objectPosition: "center", // centers the image in the container
+                  objectPosition: "center", // centers the image in the container
                 }}
               />
             </motion.div>
@@ -65,7 +65,7 @@ export default function Hero() {
           {/* ================= RIGHT CONTENT CARD ================= */}
           <div className="col-12 col-md-6 col-lg-7 col-xl-7">
             {/* ===== NAV BUTTONS ===== */}
-                <HeroNav />
+            <HeroNav />
 
 
             <motion.div
@@ -73,7 +73,7 @@ export default function Hero() {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 1 }}
               style={{
-                marginTop: "10px", // 👈 moved DOWN
+                marginTop: "10px",
                 background: "#020617",
                 borderRadius: "22px",
                 padding: "36px",
@@ -85,21 +85,23 @@ export default function Hero() {
                 Subbarao Kunchala
               </h1>
 
-              <h5 style={{ color: "#38bdf8", marginBottom: "18px" }}>
-                MEAN Stack • React • AI (LangChain)
+              <h5 style={{ color: "#38bdf8", marginBottom: "5px" }}>
+                Full-Stack Developer • MEAN Stack • React • AI Integration
               </h5>
 
               <p style={{ color: "#c7d2fe", lineHeight: 1.85 }}>
-                Jr. Engineer – Development with 1+ year of experience at
-                VSoft Technologies, specializing in FinTech banking applications,
-                secure authentication, dashboards, and scalable APIs.
+                Junior Software Engineer with <strong>1+ year of professional experience at VSoft Technologies</strong>,
+                specializing in building <strong>FinTech and banking applications</strong> with a strong focus on
+                secure authentication systems, real-time dashboards, and scalable REST APIs.
               </p>
 
-              <p style={{ color: "#c7d2fe", lineHeight: 1.85, marginTop: 10 }}>
-                Strong expertise in MEAN stack, JWT authentication, RBAC,
-                and performance optimization across frontend and backend systems.
+              <p style={{ color: "#c7d2fe", lineHeight: 1.85, marginTop: 5 }}>
+                Experienced in designing <strong>high-performance web applications</strong> using the MEAN stack,
+                implementing <strong>JWT authentication, Role-Based Access Control (RBAC)</strong>,
+                and optimizing frontend and backend performance for production-ready systems.
               </p>
             </motion.div>
+
           </div>
 
         </div>

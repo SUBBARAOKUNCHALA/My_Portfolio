@@ -5,8 +5,8 @@ export default function Experience() {
     <section id="experience"
       style={{
         padding: "100px 20px",
-      //  background: "linear-gradient(135deg, #1e3a8a, #020617)",
-      backgroundColor:"#6366f1",
+        //  background: "linear-gradient(135deg, #1e3a8a, #020617)",
+        backgroundColor: "#6366f1",
         color: "#fff",
       }}
     >
@@ -57,7 +57,7 @@ export default function Experience() {
           </p>
 
           <p style={{ color: "#94a3b8", fontSize: "0.95rem" }}>
-            Hyderabad • Feb 2025 – Present
+            Hyderabad, India • Feb 2025 – Present
           </p>
         </div>
 
@@ -70,7 +70,7 @@ export default function Experience() {
           }}
         >
           Project: <span style={{ color: "#818cf8" }}>
-            Arya Net Banking Application (FinTech Domain)
+            Arya Digital Net Banking Platform (FinTech Domain)
           </span>
         </p>
 
@@ -83,35 +83,37 @@ export default function Experience() {
           }}
         >
           <li>
-            Developed <strong>core banking modules</strong> including user onboarding,
-            transactions, dashboards, and profile management.
+            Contributed to the development of <strong>enterprise-level net banking modules</strong>
+            including user onboarding, transaction workflows, dashboards, and customer profile management.
           </li>
 
           <li>
-            Implemented <strong>secure authentication & authorization</strong> using
-            JWT, Angular Guards, Interceptors, and Role-Based Access Control (RBAC).
+            Implemented <strong>secure authentication and authorization systems</strong> using
+            JWT, Angular Guards, HTTP Interceptors, and
+            <strong> Role-Based Access Control (RBAC)</strong> to protect sensitive banking data.
           </li>
 
           <li>
-            Designed and built <strong>scalable RESTful APIs</strong> using
-            Node.js and Express.js with optimized MongoDB schemas.
+            Designed and developed <strong>scalable RESTful APIs</strong> using
+            Node.js and Express.js, with optimized MongoDB schemas for high-volume financial data.
           </li>
 
           <li>
-            Built responsive and reusable UI components using
-            Angular, Angular Material, and Bootstrap.
+            Built responsive, reusable, and performance-optimized UI components using
+            <strong> Angular, Angular Material, and Bootstrap</strong>.
           </li>
 
           <li>
-            Improved application performance by optimizing API responses
-            and frontend rendering strategies.
+            Improved application performance and reliability by optimizing API response handling,
+            frontend rendering strategies, and database queries.
           </li>
 
           <li>
-            Collaborated with QA and backend teams in
-            <strong> Agile / Scrum development cycles</strong>.
+            Actively collaborated with QA engineers, backend teams, and product stakeholders in
+            <strong> Agile/Scrum development cycles</strong> to deliver production-ready features.
           </li>
         </ul>
+
 
         {/* SKILL TAGS */}
         <div

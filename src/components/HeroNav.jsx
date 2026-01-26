@@ -9,14 +9,15 @@ export default function HeroNav() {
     });
   };
 
-  const navItems = [
-    { label: "About", id: "about" },
-    { label: "Experience", id: "experience" },
-    { label: "Skills", id: "skills" },
-    { label: "Projects", id: "projects" },
-    { label: "My Efforts", id: "aiwork" },
-    { label: "Contact", id: "contact" },
-  ];
+ const navItems = [
+  { label: "Professional Summary", id: "about" },
+  { label: "Experience", id: "experience" },
+  { label: "My Projects", id: "projects" },
+  { label: "Technical Skills", id: "skills" },
+  { label: "AI Work", id: "aiwork" },
+  { label: "Contact Me", id: "contact" },
+];
+
 
   return (
     <motion.div

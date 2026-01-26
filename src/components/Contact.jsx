@@ -2,7 +2,8 @@ import { motion } from "framer-motion";
 
 export default function Contact() {
   return (
-    <section id='contact'
+    <section
+      id="contact"
       style={{
         position: "relative",
         padding: "100px 20px",
@@ -11,7 +12,7 @@ export default function Contact() {
         overflow: "hidden",
       }}
     >
-      {/* ===== RIGHT DIAGONAL DECORATION ===== */}
+      {/* RIGHT DIAGONAL DECORATION */}
       <div
         style={{
           position: "absolute",
@@ -25,29 +26,29 @@ export default function Contact() {
         }}
       />
 
-      {/* ===== CONTENT WRAPPER ===== */}
+      {/* CONTENT */}
       <div style={{ position: "relative", zIndex: 1 }}>
-        {/* SECTION TITLE */}
+        {/* TITLE */}
         <motion.h2
           initial={{ opacity: 0, y: 60 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.1, ease: "easeOut" }}
+          transition={{ duration: 1 }}
           style={{
             fontSize: "2.6rem",
             textAlign: "center",
             fontWeight: 800,
           }}
         >
-          Contact
+          Let's Connect
         </motion.h2>
 
         {/* CONTACT CARD */}
         <motion.div
           initial={{ opacity: 0, y: 60 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.2, ease: "easeOut" }}
+          transition={{ duration: 1.1 }}
           style={{
-            maxWidth: "700px",
+            maxWidth: "720px",
             margin: "50px auto 0",
             background: "#020617",
             borderRadius: "20px",
@@ -57,36 +58,52 @@ export default function Contact() {
             textAlign: "center",
           }}
         >
-          <p
-            style={{
-              fontSize: "1.1rem",
-              color: "#cbd5f5",
-              marginBottom: "16px",
-            }}
-          >
-            Interested in working together or discussing opportunities?
-          </p>
-
+          {/* TEXT */}
           <p
             style={{
               fontSize: "1.15rem",
-              fontWeight: 600,
-              color: "#38bdf8",
-              marginBottom: "28px",
+              color: "#cbd5f5",
+              marginBottom: "12px",
             }}
           >
-            subbaraokunchala1128@gmail.com <br />
-            +91 8501892849
+            Open to full-time opportunities, freelance projects, and
+            collaboration work.
           </p>
 
-          {/* CTA BUTTON */}
+          <p
+            style={{
+              fontSize: "1.1rem",
+              color: "#94a3b8",
+              marginBottom: "24px",
+            }}
+          >
+            Feel free to reach out — I usually respond within 24 hours.
+          </p>
+
+          {/* CONTACT DETAILS */}
+          <div
+            style={{
+              marginBottom: "28px",
+              lineHeight: 1.8,
+            }}
+          >
+            <p style={{ color: "#38bdf8", fontWeight: 600 }}>
+              📧 subbaraokunchala1128@gmail.com
+            </p>
+
+            <p style={{ color: "#38bdf8", fontWeight: 600 }}>
+              📱 +91 8501892849
+            </p>
+          </div>
+
+          {/* BUTTON */}
           <motion.a
             href="mailto:subbaraokunchala1128@gmail.com"
             whileHover={{ scale: 1.08 }}
             whileTap={{ scale: 0.95 }}
             style={{
               display: "inline-block",
-              padding: "14px 32px",
+              padding: "14px 36px",
               borderRadius: "14px",
               background: "#6366f1",
               color: "#fff",
@@ -95,7 +112,7 @@ export default function Contact() {
               boxShadow: "0 20px 40px rgba(99,102,241,0.4)",
             }}
           >
-            Get in Touch
+            Send Email
           </motion.a>
         </motion.div>
 
@@ -105,10 +122,10 @@ export default function Contact() {
             marginTop: "40px",
             textAlign: "center",
             fontSize: "0.9rem",
-            color: "#e3e7ee",
+            color: "#e5e7eb",
           }}
         >
-          © {new Date().getFullYear()} Subbarao Kunchala · All Rights Reserved
+          © {new Date().getFullYear()} Subbarao Kunchala • Built with React & Framer Motion
         </p>
       </div>
     </section>

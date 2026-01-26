@@ -15,51 +15,75 @@ export default function Projects() {
     const [previewImage, setPreviewImage] = useState(null);
 
   const projects = [
-    /* ================= PROJECT 1 ================= */
-    {
-      id: 1,
-      type: "enterprise",
-      title: "Arya Digital Banking Platform",
-      tech: "FinTech • Angular • Node • Secure Banking",
-      desc:
-        "Enterprise-grade digital banking platform developed at VSoft Technologies with dynamic theming, secure authentication, and modular admin & user portals.",
-      details: [
-        "Dynamic color theming & branding per bank",
-        "JWT-based secure authentication",
-        "Admin portal for customer & admin onboarding",
-        "User portal with configurable screens & widgets",
-        "NEFT & RTGS fund transfer modules",
-        "FD & RD overview with maturity calculations",
-        "Transaction history & account dashboards",
-        "Role-Based Access Control (RBAC)",
-      ],
-      images: [img1, img2, img3, img4, img5, img6, img7],
-    },
+  /* ================= ENTERPRISE PROJECT ================= */
+  {
+    id: 1,
+    type: "enterprise",
+    title: "Arya Digital Banking Platform",
+    tech: "FinTech • Angular • Node.js • Secure Banking Systems",
+    desc:
+      "Enterprise-grade digital banking platform developed at VSoft Technologies, focused on secure financial workflows, modular architecture, and scalable multi-bank deployment.",
+    details: [
+      "Implemented dynamic theming and branding configuration for multi-bank deployment",
+      "Developed secure authentication flows using JWT and session-based authorization",
+      "Built Admin Portal for customer onboarding, role management, and system configuration",
+      "Designed User Portal with configurable dashboards, widgets, and account management modules",
+      "Integrated NEFT and RTGS fund transfer workflows with validation and transaction tracking",
+      "Implemented FD and RD modules with maturity calculation logic and reporting",
+      "Developed transaction history and real-time account summary dashboards",
+      "Applied Role-Based Access Control (RBAC) for fine-grained feature authorization",
+    ],
+    images: [img1, img2, img3, img4, img5, img6, img7],
+  },
 
-    /* ================= PROJECT 2 ================= */
-    {
-      id: 2,
-      type: "personal",
-      title: "Order Management SaaS",
-      tech: "MEAN Stack",
-      desc:
-        "Role-based order management SaaS with authentication, admin controls, analytics dashboards, and scalable REST APIs.",
-      details: [
-        "Angular frontend with modular architecture",
-        "JWT authentication & Role-Based Access Control",
-        "Admin Portal for uploading & managing products (visible to users)",
-        "Order lifecycle & cart management",
-        "Dashboard analytics & charts",
-        "Secure REST APIs using Node & Express",
-        "MongoDB for scalable data storage",
-      ],
-      frontendGithub:
-        "https://github.com/SUBBARAOKUNCHALA/Order_Management_SaaS_FRONTEND",
-      backendGithub:
-        "https://github.com/SUBBARAOKUNCHALA/order-management-backend",
-      live: "https://order-management-saas-frontend.vercel.app/",
-    },
-  ];
+  /* ================= SAAS PROJECT ================= */
+  {
+    id: 2,
+    type: "personal",
+    title: "Order Management SaaS Platform",
+    tech: "MEAN Stack • SaaS Architecture • Role-Based System",
+    desc:
+      "Full-stack SaaS platform for managing products, orders, and users with secure authentication, admin dashboards, and scalable backend architecture.",
+    details: [
+      "Developed modular Angular frontend with clean component-based architecture",
+      "Implemented JWT-based authentication and Role-Based Access Control (RBAC)",
+      "Built Admin Portal for product creation, updates, and inventory management",
+      "Designed order lifecycle management including cart, checkout, and order tracking",
+      "Created analytics dashboards with charts for order and revenue insights",
+      "Developed secure REST APIs using Node.js and Express.js",
+      "Implemented MongoDB data models optimized for scalability",
+    ],
+    frontendGithub:
+      "https://github.com/SUBBARAOKUNCHALA/Order_Management_SaaS_FRONTEND",
+    backendGithub:
+      "https://github.com/SUBBARAOKUNCHALA/order-management-backend",
+    live: "https://order-management-saas-frontend.vercel.app/",
+  },
+
+  /* ================= AI PROJECT ================= */
+  {
+    id: 3,
+    type: "personal",
+    title: "AI Chat Application Platform",
+    tech: "MERN Stack • AI Integration • Secure Messaging",
+    desc:
+      "AI-powered real-time chat application with secure authentication, encrypted communication, and scalable backend infrastructure.",
+    details: [
+      "Implemented end-to-end encrypted messaging architecture",
+      "Developed responsive chat UI using modern frontend components",
+      "Integrated JWT authentication and role-based authorization",
+      "Built admin dashboard for monitoring users and system activity",
+      "Designed scalable REST APIs for chat message handling",
+      "Optimized MongoDB collections for high-volume message storage",
+      "Deployed full-stack application using cloud hosting platforms",
+    ],
+    frontendGithub:
+      "https://github.com/SUBBARAOKUNCHALA/Ai-Chat-App-Ui/tree/main/client",
+    backendGithub:
+      "https://github.com/SUBBARAOKUNCHALA/Ai-Chat-App-Server",
+    live: "https://ai-chat-app-kappa-three.vercel.app/",
+  },
+];
 
   return (
     <section
@@ -82,7 +106,7 @@ export default function Projects() {
           fontWeight: 800,
         }}
       >
-        Projects
+        Featured Projects
       </motion.h2>
 
       <AnimatePresence mode="wait">

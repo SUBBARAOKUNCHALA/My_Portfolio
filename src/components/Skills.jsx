@@ -1,53 +1,64 @@
 import { motion } from "framer-motion";
 
 export default function Skills() {
-  const skillCategories = [
-    {
-      title: "Frontend Development",
-      skills: [
-        "Angular",
-        "React.js",
-        "Angular Material",
-        "HTML5",
-        "CSS3",
-        "Bootstrap",
-        "JavaScript (ES6+)",
-        "TypeScript",
-      ],
-    },
-    {
-      title: "Backend & AI",
-      skills: [
-        "Node.js",
-        "Express.js",
-        "Python",
-        "Django",
-        "Django REST Framework",
-        "LangChain",
-        "REST APIs",
-        "JWT Authentication",
-        "RBAC",
-      ],
-    },
-    {
-      title: "Databases",
-      skills: [
-        "MongoDB",
-        "MySQL",
-      ],
-    },
-    {
-      title: "Tools & Deployment",
-      skills: [
-        "Git",
-        "GitHub",
-        "Postman",
-        "VS Code",
-        "Vercel",
-        "Render",
-      ],
-    },
-  ];
+ const skillCategories = [
+  {
+    title: "Frontend Engineering",
+    skills: [
+      "Angular",
+      "React.js",
+      "Angular Material",
+      "HTML5",
+      "CSS3",
+      "Bootstrap",
+      "JavaScript (ES6+)",
+      "TypeScript",
+      "Responsive UI Design",
+    ],
+  },
+  {
+    title: "Backend & API Development",
+    skills: [
+      "Node.js",
+      "Express.js",
+      "RESTful APIs",
+      "JWT Authentication",
+      "Role-Based Access Control (RBAC)",
+      "Python",
+      "Django",
+      "Django REST Framework",
+    ],
+  },
+  {
+    title: "Databases & Data Management",
+    skills: [
+      "MongoDB",
+      "MySQL",
+      "Schema Design",
+      "Query Optimization",
+    ],
+  },
+  {
+    title: "AI & Integration",
+    skills: [
+      "LangChain",
+      "AI Workflow Integration",
+    ],
+  },
+  {
+    title: "Developer Tools & Deployment",
+    skills: [
+      "Git",
+      "GitHub",
+      "Postman",
+      "VS Code",
+      "Vercel",
+      "Render",
+      "API Testing",
+    ],
+  },
+];
+
 
   return (
     <section
@@ -69,7 +80,7 @@ export default function Skills() {
           fontWeight: 800,
         }}
       >
-        Technical Skills
+        Professional Skill Set
       </motion.h2>
 
       {/* ===== SKILLS CONTAINER ===== */}

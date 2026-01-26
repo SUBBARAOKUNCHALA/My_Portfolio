@@ -1,38 +1,71 @@
 import { motion } from "framer-motion";
 
 export default function AIWork() {
-  const branches = [
-    {
-      title: "React Practice",
-      desc: [
-        "Build reusable UI components and animations using React & Framer Motion.",
-        "Experiment with routing, state management, and performance optimization.",
-        "Integrate APIs, dashboards, and modern UI patterns.",
-      ],
-      tags: ["React", "Hooks", "UI Design", "Performance"],
-      github: "https://github.com/SUBBARAOKUNCHALA/React_Practice",
-    },
-    {
-      title: "LangChain / AI Practice ",
-      desc: [
-        "Build AI-powered workflows using LangChain.",
-        "Practice prompt engineering and LLM chaining.",
-        "Integrate AI features into SaaS-style applications.",
-      ],
-      tags: ["LangChain", "Prompt Engineering", "LLM", "AI + SaaS"],
-      github: "https://github.com/SUBBARAOKUNCHALA/langchain-lessons",
-    },
-    {
-      title: "Python Practice",
-      desc: [
-        "Practice Python fundamentals for automation and backend logic.",
-        "Build APIs and scripts supporting AI workflows.",
-        "Explore Python integration with LLMs and services.",
-      ],
-      tags: ["Python", "APIs", "Automation"],
-      github: "https://github.com/SUBBARAOKUNCHALA/Simple_Banking_Python_Script",
-    },
-  ];
+ const branches = [
+  /* ================= PRODUCTION AI PROJECT ================= */
+
+  {
+    title: "AI Chat Application (Frontend)",
+    desc: [
+      "Developed modern responsive chat UI using React and Framer Motion animations.",
+      "Implemented secure authentication flow with JWT token handling.",
+      "Built real-time messaging UI with dynamic conversation rendering.",
+      "Integrated REST APIs for chat messages and AI responses.",
+      "Optimized UI performance and component reusability.",
+    ],
+    tags: ["React", "Framer Motion", "JWT Auth", "UI/UX", "AI Integration"],
+    github: "https://github.com/SUBBARAOKUNCHALA/Ai-Chat-App-Ui/tree/main/client",
+  },
+
+  {
+    title: "AI Chat Application (Backend)",
+    desc: [
+      "Built scalable REST APIs using Node.js and Express.js.",
+      "Implemented secure JWT authentication and authorization middleware.",
+      "Designed MongoDB schemas for chat messages and user management.",
+      "Integrated AI response handling APIs.",
+      "Optimized database queries for high-volume chat storage.",
+    ],
+    tags: ["Node.js", "Express", "MongoDB", "JWT", "REST APIs", "AI Backend"],
+    github: "https://github.com/SUBBARAOKUNCHALA/Ai-Chat-App-Server",
+  },
+
+  /* ================= PRACTICE / LEARNING ================= */
+
+  {
+    title: "React Practice & UI Experiments",
+    desc: [
+      "Built reusable UI components and animations using React & Framer Motion.",
+      "Practiced routing, state management, and performance optimization.",
+      "Developed dashboards and modern UI patterns.",
+    ],
+    tags: ["React", "Hooks", "UI Design", "Performance"],
+    github: "https://github.com/SUBBARAOKUNCHALA/React_Practice",
+  },
+
+  {
+    title: "LangChain & AI Workflow Practice",
+    desc: [
+      "Built AI-powered workflows using LangChain framework.",
+      "Practiced prompt engineering and LLM chaining strategies.",
+      "Experimented with integrating AI into SaaS-style applications.",
+    ],
+    tags: ["LangChain", "Prompt Engineering", "LLM", "AI + SaaS"],
+    github: "https://github.com/SUBBARAOKUNCHALA/langchain-lessons",
+  },
+
+  {
+    title: "Python Automation & Backend Practice",
+    desc: [
+      "Practiced Python fundamentals for automation and backend logic.",
+      "Developed scripts and APIs supporting AI workflows.",
+      "Explored Python integration with external services and LLM APIs.",
+    ],
+    tags: ["Python", "APIs", "Automation"],
+    github: "https://github.com/SUBBARAOKUNCHALA/Simple_Banking_Python_Script",
+  },
+];
+
 
   return (
     <section id='aiwork'
@@ -53,7 +86,7 @@ export default function AIWork() {
           fontWeight: 800,
         }}
       >
-        Learning & Practice (GitHub Branches)
+        AI & Full Stack Engineering Work
       </motion.h2>
 
       {/* CARDS */}
@@ -151,7 +184,7 @@ export default function AIWork() {
                 textDecoration: "none",
               }}
             >
-              View GitHub Branch →
+              View Repository →
             </a>
           </motion.div>
         ))}

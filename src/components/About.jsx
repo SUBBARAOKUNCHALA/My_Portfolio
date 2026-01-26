@@ -42,48 +42,50 @@ export default function About() {
         }}
       >
         <p
-          style={{
-            lineHeight: 1.9,
-            fontSize: "1.05rem",
-            color: "#cbd5f5",
-            marginBottom: "16px",
-          }}
-        >
-          I am a <strong>Jr. Engineer – Development</strong> with
-          <strong> over 1 year of professional experience</strong> at
-          <strong> VSoft Technologies</strong>, where I work on
-          <strong> FinTech banking applications</strong> focused on security,
-          performance, and scalability.
-        </p>
+  style={{
+    lineHeight: 1.9,
+    fontSize: "1.05rem",
+    color: "#cbd5f5",
+    marginBottom: "16px",
+  }}
+>
+  I am a <strong>Software Engineer</strong> with
+  <strong> 1+ year of professional experience</strong> at
+  <strong> VSoft Technologies</strong>, where I contribute to building
+  <strong> enterprise-grade FinTech and banking applications</strong>
+  with a strong focus on security, performance, and scalability.
+</p>
 
-        <p
-          style={{
-            lineHeight: 1.9,
-            fontSize: "1.05rem",
-            color: "#cbd5f5",
-            marginBottom: "16px",
-          }}
-        >
-          My day-to-day work involves designing and developing
-          <strong> RESTful APIs</strong>, implementing
-          <strong> JWT-based authentication</strong>,
-          <strong> role-based access control (RBAC)</strong>, and building
-          responsive user interfaces using
-          <strong> Angular and React</strong>.
-        </p>
+<p
+  style={{
+    lineHeight: 1.9,
+    fontSize: "1.05rem",
+    color: "#cbd5f5",
+    marginBottom: "16px",
+  }}
+>
+  My day-to-day responsibilities include designing and developing
+  <strong> RESTful APIs</strong>, implementing
+  <strong> JWT-based authentication</strong> and
+  <strong> Role-Based Access Control (RBAC)</strong>, as well as building
+  responsive and user-friendly interfaces using
+  <strong> Angular and React</strong>.
+</p>
 
-        <p
-          style={{
-            lineHeight: 1.9,
-            fontSize: "1.05rem",
-            color: "#cbd5f5",
-          }}
-        >
-          Alongside full-stack development, I am actively exploring
-          <strong> AI-powered solutions</strong> using
-          <strong> LangChain</strong>, integrating intelligent workflows
-          into modern web applications to deliver smarter user experiences.
-        </p>
+<p
+  style={{
+    lineHeight: 1.9,
+    fontSize: "1.05rem",
+    color: "#cbd5f5",
+  }}
+>
+  In addition to full-stack development, I actively explore
+  <strong> AI-driven solutions</strong> using
+  <strong> LangChain</strong>, focusing on integrating intelligent
+  workflows and automation into modern web applications to create
+  smarter and more efficient user experiences.
+</p>
+
 
         {/* HIGHLIGHTS */}
         <div
