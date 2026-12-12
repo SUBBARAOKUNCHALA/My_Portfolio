@@ -1,7 +1,13 @@
-import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
 
-// Arya Banking Images
+import {
+  motion,
+  AnimatePresence,
+  useReducedMotion,
+} from "framer-motion";
+
+import { useState, useEffect } from "react";
+
+// Arya Digital Banking Images
 import img1 from "../assets/projectimage1.jpeg";
 import img2 from "../assets/projectimage2.jpeg";
 import img3 from "../assets/projectimage3.jpeg";
@@ -10,377 +16,731 @@ import img5 from "../assets/projectimage5.jpeg";
 import img6 from "../assets/projectimage6.jpeg";
 import img7 from "../assets/projectimage7.jpeg";
 
-export default function Projects() {
-  const [activeProject, setActiveProject] = useState(null);
-    const [previewImage, setPreviewImage] = useState(null);
+// ================= PROJECT DATA =================
 
-  const projects = [
-  /* ================= ENTERPRISE PROJECT ================= */
+const projects = [
+  // ================= PROJECT 1 =================
+
   {
     id: 1,
-    type: "enterprise",
-    title: "Arya Digital Banking Platform",
-    tech: "FinTech • Angular • Node.js • Secure Banking Systems",
-    desc:
-      "Enterprise-grade digital banking platform developed at VSoft Technologies, focused on secure financial workflows, modular architecture, and scalable multi-bank deployment.",
-    details: [
-      "Implemented dynamic theming and branding configuration for multi-bank deployment",
-      "Developed secure authentication flows using JWT and session-based authorization",
-      "Built Admin Portal for customer onboarding, role management, and system configuration",
-      "Designed User Portal with configurable dashboards, widgets, and account management modules",
-      "Integrated NEFT and RTGS fund transfer workflows with validation and transaction tracking",
-      "Implemented FD and RD modules with maturity calculation logic and reporting",
-      "Developed transaction history and real-time account summary dashboards",
-      "Applied Role-Based Access Control (RBAC) for fine-grained feature authorization",
+    type: "Enterprise Project",
+    icon: "🏦",
+    title: "Arya Digital Banking Application",
+    company: "VSoft Technologies Pvt. Ltd.",
+
+    tech: [
+      "Angular",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "REST APIs",
+      "JWT",
+      "RBAC",
     ],
-    images: [img1, img2, img3, img4, img5, img6, img7],
+
+    desc:
+      "Enterprise-grade digital banking application serving approximately 23 banks, providing secure financial transactions, deposit management, payment scheduling and multi-bank configuration.",
+
+    highlights: [
+      "23 Banks",
+      "Digital Banking",
+      "BFSI",
+      "Secure Transactions",
+    ],
+
+    details: [
+      "Implemented dynamic bank-specific theming and branding using REST APIs and MongoDB configurations.",
+
+      "Developed secure authentication and authorization workflows using JWT, RBAC, OTP validation and encryption.",
+
+      "Contributed to administrative and customer banking portals with configurable dashboards.",
+
+      "Integrated NEFT, RTGS, IMPS and account transfer functionalities.",
+
+      "Implemented recurring payments and future-dated transaction workflows.",
+
+      "Developed end-to-end Fixed Deposit (FD) and Recurring Deposit (RD) account creation functionalities.",
+
+      "Contributed to debit card management, ATM PIN reset and transaction reporting modules.",
+
+      "Developed backend business logic, API integrations and database operations.",
+
+      "Investigated and resolved production issues to improve application reliability.",
+    ],
+
+    achievements: [
+      {
+        title: "Dynamic Multi-Bank Configuration",
+        description:
+          "Implemented configuration-driven branding for approximately 23 banks, reducing the need for bank-specific frontend code changes.",
+      },
+      {
+        title: "End-to-End Deposit Services",
+        description:
+          "Implemented complete FD and RD account creation workflows, including backend business logic and frontend integration.",
+      },
+    ],
+
+    images: [
+      img1,
+      img2,
+      img3,
+      img4,
+      img5,
+      img6,
+      img7,
+    ],
   },
 
-  /* ================= SAAS PROJECT ================= */
+  // ================= PROJECT 2 =================
+
   {
     id: 2,
-    type: "personal",
-    title: "Order Management SaaS Platform",
-    tech: "MEAN Stack • SaaS Architecture • Role-Based System",
-    desc:
-      "Full-stack SaaS platform for managing products, orders, and users with secure authentication, admin dashboards, and scalable backend architecture.",
-    details: [
-      "Developed modular Angular frontend with clean component-based architecture",
-      "Implemented JWT-based authentication and Role-Based Access Control (RBAC)",
-      "Built Admin Portal for product creation, updates, and inventory management",
-      "Designed order lifecycle management including cart, checkout, and order tracking",
-      "Created analytics dashboards with charts for order and revenue insights",
-      "Developed secure REST APIs using Node.js and Express.js",
-      "Implemented MongoDB data models optimized for scalability",
+    type: "Freelance Project",
+    icon: "🔐",
+    title: "Freelance Full Stack Application",
+
+    tech: [
+      "Full Stack Development",
+      "OAuth",
+      "Rate Limiting",
+      "REST APIs",
+      "API Security",
     ],
-    frontendGithub:
-      "https://github.com/SUBBARAOKUNCHALA/Order_Management_SaaS_FRONTEND",
-    backendGithub:
-      "https://github.com/SUBBARAOKUNCHALA/order-management-backend",
-    live: "https://order-management-saas-frontend.vercel.app/",
+
+    desc:
+      "A full-stack freelance application developed with a focus on secure authentication, API protection and end-to-end application development.",
+
+    highlights: [
+      "OAuth",
+      "Rate Limiting",
+      "API Security",
+      "End-to-End Development",
+    ],
+
+    details: [
+      "Developed an end-to-end full-stack application.",
+
+      "Implemented OAuth-based authentication and authorization workflows.",
+
+      "Integrated authentication flows with frontend and backend application components.",
+
+      "Implemented rate limiting to control incoming API requests and protect backend resources.",
+
+      "Integrated API security mechanisms into the application architecture.",
+
+      "Connected frontend application workflows with backend services.",
+    ],
+
+    achievements: [
+      {
+        title: "End-to-End OAuth Integration",
+        description:
+          "Integrated OAuth-based authentication across the application to support secure user access.",
+      },
+      {
+        title: "API Rate Limiting",
+        description:
+          "Implemented request rate limiting to manage excessive API traffic and improve backend resource protection.",
+      },
+    ],
+
+    // Add actual URLs when available.
+
+    frontendGithub: "",
+    backendGithub: "",
+    live: "",
   },
 
-  /* ================= AI PROJECT ================= */
+  // ================= PROJECT 3 =================
+
   {
     id: 3,
-    type: "personal",
-    title: "AI Chat Application Platform",
-    tech: "MERN Stack • AI Integration • Secure Messaging",
-    desc:
-      "AI-powered real-time chat application with secure authentication, encrypted communication, and scalable backend infrastructure.",
-    details: [
-      "Implemented end-to-end encrypted messaging architecture",
-      "Developed responsive chat UI using modern frontend components",
-      "Integrated JWT authentication and role-based authorization",
-      "Built admin dashboard for monitoring users and system activity",
-      "Designed scalable REST APIs for chat message handling",
-      "Optimized MongoDB collections for high-volume message storage",
-      "Deployed full-stack application using cloud hosting platforms",
+    type: "Personal Project",
+    icon: "🛒",
+    title: "Order Management SaaS Platform",
+
+    tech: [
+      "Angular",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "JWT",
+      "RBAC",
     ],
+
+    desc:
+      "A full-stack SaaS application for managing products, inventory, users and the complete order lifecycle with secure authentication and administrative dashboards.",
+
+    highlights: [
+      "SaaS Architecture",
+      "Order Management",
+      "Admin Dashboard",
+      "RBAC",
+    ],
+
+    details: [
+      "Developed a modular Angular frontend using reusable components.",
+
+      "Implemented JWT-based authentication and Role-Based Access Control (RBAC).",
+
+      "Developed an Admin Portal for product creation, updates and inventory management.",
+
+      "Implemented order lifecycle management including cart, checkout and order tracking.",
+
+      "Created analytics dashboards for order and revenue insights.",
+
+      "Developed RESTful APIs using Node.js and Express.js.",
+
+      "Implemented MongoDB data models for product, user and order management.",
+    ],
+
+    achievements: [
+      {
+        title: "Complete Order Lifecycle",
+        description:
+          "Implemented product selection, cart management, checkout and order tracking workflows.",
+      },
+      {
+        title: "Role-Based Administration",
+        description:
+          "Developed administrative functionality for managing products, inventory and application users.",
+      },
+    ],
+
     frontendGithub:
-      "https://github.com/SUBBARAOKUNCHALA/Ai-Chat-App-Ui/tree/main/client",
+      "https://github.com/SUBBARAOKUNCHALA/Order_Management_SaaS_FRONTEND",
+
     backendGithub:
-      "https://github.com/SUBBARAOKUNCHALA/Ai-Chat-App-Server",
-    live: "https://ai-chat-app-kappa-three.vercel.app/",
+      "https://github.com/SUBBARAOKUNCHALA/order-management-backend",
+
+    live:
+      "https://order-management-saas-frontend.vercel.app/",
   },
 ];
 
+// ================= PROJECT COMPONENT =================
+
+export default function Projects() {
+  const [activeProject, setActiveProject] = useState(null);
+  const [previewImage, setPreviewImage] = useState(null);
+
+  const reduceMotion = useReducedMotion();
+
+  // Close image preview using Escape key
+
+  useEffect(() => {
+    if (!previewImage) return;
+
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        setPreviewImage(null);
+      }
+    };
+
+    const previousOverflow = document.body.style.overflow;
+
+    document.body.style.overflow = "hidden";
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [previewImage]);
+
+  // ================= ANIMATIONS =================
+
+  const fadeUp = {
+    hidden: {
+      opacity: 0,
+      y: reduceMotion ? 0 : 30,
+    },
+
+    visible: {
+      opacity: 1,
+      y: 0,
+
+      transition: {
+        duration: reduceMotion ? 0 : 0.6,
+      },
+    },
+  };
+
+  const staggerContainer = {
+    hidden: {},
+
+    visible: {
+      transition: {
+        staggerChildren: reduceMotion ? 0 : 0.12,
+      },
+    },
+  };
+
+  // ================= PROJECT NAVIGATION =================
+
+  const scrollToProjects = () => {
+    document
+      .getElementById("projects")
+      ?.scrollIntoView({
+        behavior: reduceMotion ? "auto" : "smooth",
+        block: "start",
+      });
+  };
+
+  const handleViewProject = (project) => {
+    setActiveProject(project);
+    scrollToProjects();
+  };
+
+  const handleBack = () => {
+    setActiveProject(null);
+    setPreviewImage(null);
+    scrollToProjects();
+  };
+
   return (
-    <section
-      id="projects"
-      style={{
-        padding: "100px 20px",
-        background: "#6366f1",
-        minHeight: "100vh",
-        color: "#fff",
-      }}
-    >
-      {/* TITLE */}
-      <motion.h2
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8 }}
-        style={{
-          fontSize: "2.6rem",
-          textAlign: "center",
-          fontWeight: 800,
-        }}
-      >
-        Featured Projects
-      </motion.h2>
+    <section id="projects" className="projects-section">
 
-      <AnimatePresence mode="wait">
-        {/* ================= GRID VIEW ================= */}
-        {!activeProject && (
-          <motion.div
-            key="grid"
-            initial={{ opacity: 0, y: 60 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.1, ease: "easeOut" }}
-            exit={{ opacity: 0 }}
-            style={{
-              maxWidth: "1100px",
-              margin: "50px auto 0",
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-              gap: "24px",
-            }}
-          >
-            {projects.map((project, index) => (
-              <motion.div
-                key={project.id}
-                initial={{ opacity: 0, y: 60 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.15 }}
-                whileHover={{ y: -8 }}
-                style={{
-                  background: "#020617",
-                  borderRadius: "20px",
-                  padding: "28px",
-                  boxShadow: "0 25px 60px rgba(15,23,42,0.85)",
-                  border: "1px solid #1e293b",
-                }}
-              >
-                <h3 style={{ fontSize: "1.4rem", fontWeight: 700 }}>
-                  {project.title}
-                </h3>
+      <div className="projects-container">
 
-                <p style={{ color: "#38bdf8", margin: "8px 0" }}>
-                  {project.tech}
-                </p>
+        {/* ================= SECTION HEADING ================= */}
 
-                <p style={{ color: "#cbd5f5", lineHeight: 1.7 }}>
-                  {project.desc}
-                </p>
+        <motion.div
+          className="about-heading"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+        >
+          <span className="about-eyebrow">
+            MY PROFESSIONAL WORK
+          </span>
 
-                <motion.button
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                  onClick={() => setActiveProject(project)}
-                  style={{
-                    marginTop: "22px",
-                    padding: "10px 18px",
-                    borderRadius: "12px",
-                    background: "#6366f1",
-                    color: "#fff",
-                    border: "none",
-                    fontWeight: 600,
-                    cursor: "pointer",
-                  }}
+          <h2>Featured Projects</h2>
+
+          <div className="about-title-line" />
+
+          <p>
+            Enterprise Applications, Freelance Development
+            and Personal Projects
+          </p>
+        </motion.div>
+
+        <AnimatePresence mode="wait">
+
+          {/* ================= PROJECT GRID ================= */}
+
+          {!activeProject ? (
+
+            <motion.div
+              key="project-grid"
+              className="projects-grid"
+              variants={staggerContainer}
+              initial="hidden"
+              animate="visible"
+              exit={{ opacity: 0 }}
+            >
+
+              {projects.map((project) => (
+
+                <motion.article
+                  key={project.id}
+                  className="portfolio-project-card"
+                  variants={fadeUp}
+                  whileHover={
+                    reduceMotion ? {} : { y: -6 }
+                  }
                 >
-                  View Details
-                </motion.button>
-              </motion.div>
-            ))}
-          </motion.div>
-        )}
-        
 
-        {/* ================= DETAILS VIEW ================= */}
-        {activeProject && (
-          <motion.div
-            key="details"
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            style={{
-              maxWidth: "1000px",
-              margin: "60px auto 0",
-              background: "#020617",
-              borderRadius: "24px",
-              padding: "40px",
-              boxShadow: "0 4px 70px rgba(15,23,42,0.95)",
-            }}
-          >
-            <h3 style={{ fontSize: "2rem", fontWeight: 800 }}>
-              {activeProject.title}
-            </h3>
+                  {/* PROJECT HEADER */}
 
-            <p style={{ color: "#38bdf8", marginBottom: "18px" }}>
-              {activeProject.tech}
-            </p>
+                  <div className="project-card-top">
 
-            <ul style={{ color: "#cbd5f5", lineHeight: 1.9 }}>
-              {activeProject.details.map((point, i) => (
-                <li key={i}>✔ {point}</li>
+                    <div
+                      className="project-card-icon"
+                      aria-hidden="true"
+                    >
+                      {project.icon}
+                    </div>
+
+                    <span className="project-number">
+                      {String(project.id).padStart(2, "0")}
+                    </span>
+
+                  </div>
+
+                  {/* PROJECT TYPE */}
+
+                  <span className="project-type">
+                    {project.type}
+                  </span>
+
+                  <h3>{project.title}</h3>
+
+                  {project.company && (
+                    <p className="project-company">
+                      {project.company}
+                    </p>
+                  )}
+
+                  <p className="project-description">
+                    {project.desc}
+                  </p>
+
+                  {/* PROJECT HIGHLIGHTS */}
+
+                  <div className="project-highlights">
+
+                    {project.highlights.map((item) => (
+
+                      <span
+                        key={item}
+                        className="project-highlight"
+                      >
+                        {item}
+                      </span>
+
+                    ))}
+
+                  </div>
+
+                  {/* PROJECT ACTION */}
+
+                  <div className="project-card-footer">
+
+                    <motion.button
+                      type="button"
+                      className="project-view-btn"
+                      whileTap={
+                        reduceMotion ? {} : { scale: 0.97 }
+                      }
+                      onClick={() =>
+                        handleViewProject(project)
+                      }
+                    >
+                      View Details
+                      <span aria-hidden="true">→</span>
+                    </motion.button>
+
+                  </div>
+
+                </motion.article>
+
               ))}
-            </ul>
 
-            {/* ENTERPRISE IMAGE GALLERY */}
-            {activeProject.images && (
-              <div
-                style={{
-                  display: "grid",
-                  gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
-                  gap: "20px",
-                  marginTop: "30px",
-                }}
+            </motion.div>
+
+          ) : (
+
+            /* ================= PROJECT DETAILS ================= */
+
+            <motion.article
+              key={`project-${activeProject.id}`}
+              className="project-details-card"
+              initial={{
+                opacity: 0,
+                y: reduceMotion ? 0 : 20,
+              }}
+              animate={{
+                opacity: 1,
+                y: 0,
+              }}
+              exit={{ opacity: 0 }}
+            >
+
+              {/* BACK BUTTON */}
+
+              <button
+                type="button"
+                className="project-back-btn"
+                onClick={handleBack}
               >
-                {activeProject.images.map((img, i) => (
-                    <motion.img
-                        key={i}
-                        src={img}
-                        whileHover={{ scale: 1.05 }}
-                        whileTap={{ scale: 0.98 }}
-                        onClick={() => setPreviewImage(img)}
-                        style={{
-                            width: "100%",
-                            borderRadius: "18px",
-                            cursor: "pointer",
-                            boxShadow: "0 20px 50px rgba(0,0,0,0.5)",
-                        }}
-                    />
+                ← Back to Projects
+              </button>
+
+              {/* PROJECT HEADER */}
+
+              <div className="project-details-header">
+
+                <div className="project-card-icon">
+                  {activeProject.icon}
+                </div>
+
+                <div>
+
+                  <span className="project-type">
+                    {activeProject.type}
+                  </span>
+
+                  <h3>{activeProject.title}</h3>
+
+                  {activeProject.company && (
+                    <p className="project-company">
+                      {activeProject.company}
+                    </p>
+                  )}
+
+                </div>
+
+              </div>
+
+              <p className="project-details-description">
+                {activeProject.desc}
+              </p>
+
+              {/* TECHNOLOGY STACK */}
+
+              <h4 className="project-subtitle">
+                Technology Stack
+              </h4>
+
+              <div className="project-tech-stack">
+
+                {activeProject.tech.map((tech) => (
+
+                  <span
+                    key={tech}
+                    className="project-highlight"
+                  >
+                    {tech}
+                  </span>
 
                 ))}
+
               </div>
-              
-            )}
-            
 
-            {/* LINKS (PERSONAL PROJECT ONLY) */}
-            {activeProject.frontendGithub && (
-              <div
-                style={{
-                  display: "flex",
-                  gap: "14px",
-                  marginTop: "30px",
-                  flexWrap: "wrap",
-                }}
-              >
-                <a
-                  href={activeProject.frontendGithub}
-                  target="_blank"
-                  rel="noreferrer"
-                  style={linkBtn}
-                >
-                  Frontend GitHub
-                </a>
+              {/* PROJECT FEATURES */}
 
-                <a
-                  href={activeProject.backendGithub}
-                  target="_blank"
-                  rel="noreferrer"
-                  style={backendBtn}
-                >
-                  Backend GitHub
-                </a>
+              <h4 className="project-subtitle">
+                Key Features & Responsibilities
+              </h4>
 
-                <a
-                  href={activeProject.live}
-                  target="_blank"
-                  rel="noreferrer"
-                  style={linkBtn}
-                >
-                  Live Demo
-                </a>
+              <ul className="project-feature-list">
+
+                {activeProject.details.map((point) => (
+
+                  <li key={point}>
+
+                    <span
+                      className="project-check"
+                      aria-hidden="true"
+                    >
+                      ✓
+                    </span>
+
+                    <span>{point}</span>
+
+                  </li>
+
+                ))}
+
+              </ul>
+
+              {/* TECHNICAL ACHIEVEMENTS */}
+
+              <h4 className="project-subtitle">
+                Key Technical Contributions
+              </h4>
+
+              <div className="project-achievements-grid">
+
+                {activeProject.achievements.map((item) => (
+
+                  <div
+                    key={item.title}
+                    className="project-achievement-card"
+                  >
+
+                    <span
+                      className="project-achievement-icon"
+                      aria-hidden="true"
+                    >
+                      ✦
+                    </span>
+
+                    <h5>{item.title}</h5>
+
+                    <p>{item.description}</p>
+
+                  </div>
+
+                ))}
+
               </div>
-            )}
 
-            {/* BACK */}
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => setActiveProject(null)}
-              style={{
-                marginTop: "40px",
-                padding: "10px 22px",
-                borderRadius: "14px",
-                background: "#1e293b",
-                color: "#fff",
-                border: "1px solid #334155",
-                cursor: "pointer",
-              }}
-            >
-              ← Back to Projects
-            </motion.button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+              {/* ================= PROJECT GALLERY ================= */}
+
+              {activeProject.images?.length > 0 && (
+
+                <>
+
+                  <h4 className="project-subtitle">
+                    Application Screenshots
+                  </h4>
+
+                  <p className="project-gallery-caption">
+                    Select an image to view it in full size.
+                  </p>
+
+                  <div className="project-gallery">
+
+                    {activeProject.images.map((img, index) => (
+
+                      <motion.button
+                        type="button"
+                        key={img}
+                        className="project-gallery-item"
+                        whileHover={
+                          reduceMotion ? {} : { y: -4 }
+                        }
+                        onClick={() => setPreviewImage(img)}
+                        aria-label={`View screenshot ${index + 1}`}
+                      >
+
+                        <img
+                          src={img}
+                          alt={`${activeProject.title} screenshot ${index + 1}`}
+                          loading="lazy"
+                        />
+
+                        <span className="project-gallery-overlay">
+                          View Screenshot ↗
+                        </span>
+
+                      </motion.button>
+
+                    ))}
+
+                  </div>
+
+                </>
+
+              )}
+
+              {/* ================= PROJECT LINKS ================= */}
+
+              {(activeProject.frontendGithub ||
+                activeProject.backendGithub ||
+                activeProject.live) && (
+
+                <>
+
+                  <h4 className="project-subtitle">
+                    Explore Project
+                  </h4>
+
+                  <div className="project-links">
+
+                    {activeProject.frontendGithub && (
+
+                      <a
+                        href={activeProject.frontendGithub}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="project-link-btn"
+                      >
+                        Frontend GitHub ↗
+                      </a>
+
+                    )}
+
+                    {activeProject.backendGithub && (
+
+                      <a
+                        href={activeProject.backendGithub}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="project-link-btn"
+                      >
+                        Backend GitHub ↗
+                      </a>
+
+                    )}
+
+                    {activeProject.live && (
+
+                      <a
+                        href={activeProject.live}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="project-link-btn project-live-btn"
+                      >
+                        Live Demo ↗
+                      </a>
+
+                    )}
+
+                  </div>
+
+                </>
+
+              )}
+
+            </motion.article>
+
+          )}
+
+        </AnimatePresence>
+
+      </div>
+
+      {/* ================= IMAGE PREVIEW ================= */}
 
       <AnimatePresence>
-  {previewImage && (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      onClick={() => setPreviewImage(null)}
-      style={{
-        position: "fixed",
-        inset: 0,
-        background: "rgba(2,6,23,0.85)",
-        backdropFilter: "blur(6px)",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        zIndex: 999,
-      }}
-    >
-      <motion.div
-        initial={{ scale: 0.85, opacity: 0 }}
-        animate={{ scale: 1, opacity: 1 }}
-        exit={{ scale: 0.85, opacity: 0 }}
-        transition={{ duration: 0.3 }}
-        onClick={(e) => e.stopPropagation()}
-        style={{
-          background: "#020617",
-          padding: "18px",
-          borderRadius: "20px",
-          maxWidth: "520px",
-          width: "90%",
-          boxShadow: "0 40px 100px rgba(0,0,0,0.8)",
-          position: "relative",
-        }}
-      >
-        {/* CLOSE BUTTON */}
-        <button
-          onClick={() => setPreviewImage(null)}
-          style={{
-            position: "absolute",
-            top: "12px",
-            right: "12px",
-            background: "#1e293b",
-            border: "none",
-            color: "#fff",
-            borderRadius: "50%",
-            width: "34px",
-            height: "34px",
-            cursor: "pointer",
-            fontSize: "18px",
-          }}
-        >
-          ✕
-        </button>
 
-        {/* IMAGE */}
-        <img
-          src={previewImage}
-          alt="Project Preview"
-          style={{
-            width: "100%",
-            borderRadius: "14px",
-          }}
-        />
-      </motion.div>
-    </motion.div>
-  )}
-</AnimatePresence>
+        {previewImage && (
 
-      
+          <motion.div
+            className="project-preview-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setPreviewImage(null)}
+          >
+
+            <motion.div
+              className="project-preview-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Project screenshot preview"
+              initial={{
+                scale: reduceMotion ? 1 : 0.92,
+                opacity: 0,
+              }}
+              animate={{
+                scale: 1,
+                opacity: 1,
+              }}
+              exit={{ opacity: 0 }}
+              onClick={(event) => event.stopPropagation()}
+            >
+
+              <button
+                type="button"
+                className="project-preview-close"
+                onClick={() => setPreviewImage(null)}
+                aria-label="Close image preview"
+                autoFocus
+              >
+                ✕
+              </button>
+
+              <img
+                src={previewImage}
+                alt="Expanded project screenshot"
+              />
+
+            </motion.div>
+
+          </motion.div>
+
+        )}
+
+      </AnimatePresence>
+
     </section>
   );
 }
-
-/* ================= BUTTON STYLES ================= */
-const linkBtn = {
-  padding: "10px 20px",
-  borderRadius: "12px",
-  background: "#6366f1",
-  color: "#fff",
-  fontWeight: 600,
-  textDecoration: "none",
-};
-
-const backendBtn = {
-  ...linkBtn,
-  background: "#0ea5e9",
-};

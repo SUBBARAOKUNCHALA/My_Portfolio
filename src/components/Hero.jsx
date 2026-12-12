@@ -1,110 +1,182 @@
+
 import { motion } from "framer-motion";
 import ProfilePic from "../assets/profile4.png";
 import HeroNav from "./HeroNav";
+import '../App.css'
+
 export default function Hero() {
-  const CARD_HEIGHT = 420;
+  const skills = [
+    "Python",
+    "FastAPI",
+    "Flask",
+    "ReactJS",
+    "MySQL",
+    "MongoDB",
+    "Azure Cloud",
+    "System Design",
+  ];
+
+  const stats = [
+    { value: "~2 Years", label: "Professional Experience" },
+    { value: "23 Banks", label: "Platform Reach" },
+    { value: "BFSI", label: "Domain Expertise" },
+  ];
 
   return (
-    <section
-      style={{
-        position: "relative",
-        minHeight: "100vh",
-        background: "#020617",
-        padding: "80px 0",
-        overflow: "hidden",
-      }}
-    >
-      {/* ===== DIAGONAL BACKGROUND ===== */}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          // background: "linear-gradient(135deg, #1e3a8a, #6366f1)",
-          backgroundColor: "#6366f1",
-          clipPath: "polygon(50% 0%, 100% 0%, 100% 100%, 0% 100%)",
-          zIndex: 0,
-        }}
-      />
+    <section className="portfolio-hero" id="home">
 
-      <div className="container" style={{ position: "relative", zIndex: 1 }}>
+      {/* Background Design */}
+      <div className="hero-diagonal" aria-hidden="true" />
+      <div className="hero-glow" aria-hidden="true" />
 
-        <div className="row align-items-center g-4">
+      <div className="hero-container">
 
-          {/* ================= LEFT IMAGE ON DIAGONAL ================= */}
-          <div className="col-12 col-md-6 col-lg-5 col-xl-5 d-flex justify-content-center">
-            <motion.div
-              initial={{ opacity: 0, y: 60 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1 }}
-              style={{
-                width: "400px",
-                height: "400px",
-                borderRadius: "50%",
-                overflow: "hidden",
-                border: "4px solid rgba(255,255,255,0.3)",
-                boxShadow: "0 30px 60px rgba(0,0,0,0.4)",
-                background: "#020617",
-              }}
-            >
+        {/* Navigation */}
+        <HeroNav />
+
+        <div className="hero-layout">
+
+          {/* Profile Image */}
+          <motion.div
+            className="hero-profile"
+            initial={{ opacity: 0, x: -40 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+          >
+            <div className="profile-ring">
               <img
                 src={ProfilePic}
                 alt="Subbarao Kunchala"
-                style={{
-                  width: "100%",
-                  height: "100%",
-
-                  objectFit: "contain", // ensures full image is visible
-                  objectPosition: "center", // centers the image in the container
-                }}
+                className="hero-profile-image"
               />
-            </motion.div>
-          </div>
+            </div>
 
+            <div className="profile-designation">
+              Software Engineer
+            </div>
 
+            <div className="profile-location">
+              Hyderabad, India
+            </div>
 
-          {/* ================= RIGHT CONTENT CARD ================= */}
-          <div className="col-12 col-md-6 col-lg-7 col-xl-7">
-            {/* ===== NAV BUTTONS ===== */}
-            <HeroNav />
+            {/* Social Links */}
+            <div className="hero-socials">
+              <a
+                href="https://www.linkedin.com/in/subbarao-kunchala"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
+              </a>
 
+              <a
+                href="https://github.com/SUBBARAOKUNCHALA"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                GitHub
+              </a>
 
-            <motion.div
-              initial={{ opacity: 0, y: 40 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 1 }}
-              style={{
-                marginTop: "10px",
-                background: "#020617",
-                borderRadius: "22px",
-                padding: "36px",
-                boxShadow: "0 30px 50px rgba(15,23,42,0.85)",
-                color: "#fff",
-              }}
-            >
-              <h1 style={{ fontWeight: 800, color: "#e0e7ff" }}>
-                Subbarao Kunchala
-              </h1>
+              <a href="mailto:subbaraokunchala2811@gmail.com">
+                Email
+              </a>
+            </div>
+          </motion.div>
 
-              <h5 style={{ color: "#38bdf8", marginBottom: "5px" }}>
-                Full-Stack Developer • MEAN Stack • React • AI Integration
-              </h5>
+          {/* Professional Summary */}
+          <motion.div
+            className="hero-content-card"
+            initial={{ opacity: 0, y: 40 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+          >
+            <span className="hero-intro">
+              HELLO, I'M
+            </span>
 
-              <p style={{ color: "#c7d2fe", lineHeight: 1.85 }}>
-                Junior Software Engineer with <strong>1+ year of professional experience at VSoft Technologies</strong>,
-                specializing in building <strong>FinTech and banking applications</strong> with a strong focus on
-                secure authentication systems, real-time dashboards, and scalable REST APIs.
-              </p>
+            <h1 className="hero-name">
+              Subbarao Kunchala
+            </h1>
 
-              <p style={{ color: "#c7d2fe", lineHeight: 1.85, marginTop: 5 }}>
-                Experienced in designing <strong>high-performance web applications</strong> using the MEAN stack,
-                implementing <strong>JWT authentication, Role-Based Access Control (RBAC)</strong>,
-                and optimizing frontend and backend performance for production-ready systems.
-              </p>
-            </motion.div>
+            <h2 className="hero-role">
+              Python Full Stack Developer
+            </h2>
 
-          </div>
+            <div className="hero-specialization">
+              Software Engineering • BFSI • Digital Banking
+            </div>
 
+            <p className="hero-description">
+              Junior Software Engineer with nearly{" "}
+              <strong>2 years of professional experience</strong>{" "}
+              in the Banking, Financial Services and Insurance
+              (BFSI) domain.
+            </p>
+
+            <p className="hero-description">
+              Skilled in building secure and scalable applications
+              using <strong>Python, FastAPI, Flask, ReactJS,
+              MySQL and MongoDB</strong>, with knowledge of
+              Microsoft Azure and System Design.
+            </p>
+
+            <p className="hero-description">
+              Professional experience in digital banking,
+              REST API development, payment scheduling,
+              deposit management, JWT authentication,
+              RBAC and production support.
+            </p>
+
+            {/* Technical Skills */}
+            <div className="hero-skills">
+              {skills.map((skill, index) => (
+                <motion.span
+                  key={skill}
+                  className="hero-skill"
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ delay: 0.3 + index * 0.07 }}
+                  whileHover={{ y: -3 }}
+                >
+                  {skill}
+                </motion.span>
+              ))}
+            </div>
+
+            {/* Action Buttons */}
+            <div className="hero-actions">
+              <a
+                href="#projects"
+                className="hero-btn hero-btn-primary"
+              >
+                Explore Projects
+              </a>
+
+              <a
+                href="#contact"
+                className="hero-btn hero-btn-outline"
+              >
+                Contact Me
+              </a>
+            </div>
+          </motion.div>
         </div>
+
+        {/* Professional Statistics */}
+        <motion.div
+          className="hero-stats"
+          initial={{ opacity: 0, y: 25 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+        >
+          {stats.map((stat) => (
+            <div className="hero-stat-card" key={stat.label}>
+              <h3>{stat.value}</h3>
+              <p>{stat.label}</p>
+            </div>
+          ))}
+        </motion.div>
+
       </div>
     </section>
   );

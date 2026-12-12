@@ -15,9 +15,9 @@ export default function App() {
       <Experience />
       <Skills />
       <Projects />
-      <AIWork />
+      {/* <AIWork /> */}
       <Contact />
-      <ScrollToTopButton/>
+      {/* <ScrollToTopButton/> */}
     </div>
   )
 }

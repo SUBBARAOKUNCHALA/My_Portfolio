@@ -1,133 +1,363 @@
-import { motion } from "framer-motion";
+
+import { motion, useReducedMotion } from "framer-motion";
 
 export default function Contact() {
+  const reduceMotion = useReducedMotion();
+
+  // ================= CONTACT CONFIGURATION =================
+
+  const email = "subbaraokunchala2811@gmail.com";
+  const phone = "+91 8501892849"; // Optional public contact number
+
+  const linkedin = "https://www.linkedin.com/in/subbarao-kunchala";
+  const github = "https://github.com/SUBBARAOKUNCHALA";
+
+  // ================= CONTACT DETAILS =================
+
+  const contactDetails = [
+    {
+      icon: "📧",
+      title: "Email Address",
+      value: email,
+      description: "Professional inquiries",
+      href: email.includes("@") ? `mailto:${email}` : "",
+      external: false,
+    },
+    {
+      icon: "📱",
+      title: "Phone",
+      value: phone,
+      description: "Direct communication",
+      href: phone
+        ? `tel:${phone.replace(/\s/g, "")}`
+        : "",
+      external: false,
+    },
+    {
+      icon: "💼",
+      title: "LinkedIn",
+      value: "Connect professionally",
+      description: "Professional network",
+      href: linkedin,
+      external: true,
+    },
+    {
+      icon: "💻",
+      title: "GitHub",
+      value: "Explore my repositories",
+      description: "Projects & source code",
+      href: github,
+      external: true,
+    },
+  ].filter((contact) => contact.href);
+
+  // ================= PROFESSIONAL INTERESTS =================
+
+  const opportunities = [
+    "Python Full Stack Development",
+    "Backend & REST API Development",
+    "Freelance Projects",
+    "Professional Collaboration",
+  ];
+
+  // ================= ANIMATIONS =================
+
+  const fadeUp = {
+    hidden: {
+      opacity: 0,
+      y: reduceMotion ? 0 : 35,
+    },
+
+    visible: {
+      opacity: 1,
+      y: 0,
+
+      transition: {
+        duration: reduceMotion ? 0 : 0.6,
+      },
+    },
+  };
+
+  const staggerContainer = {
+    hidden: {},
+
+    visible: {
+      transition: {
+        staggerChildren: reduceMotion ? 0 : 0.12,
+      },
+    },
+  };
+
+  // ================= SCROLL TO TOP =================
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  };
+
   return (
-    <section
-      id="contact"
-      style={{
-        position: "relative",
-        padding: "100px 20px",
-        backgroundColor: "#6366f1",
-        color: "#fff",
-        overflow: "hidden",
-      }}
-    >
-      {/* RIGHT DIAGONAL DECORATION */}
-      <div
-        style={{
-          position: "absolute",
-          top: 0,
-          right: 0,
-          width: "45%",
-          height: "100%",
-          background: "linear-gradient(135deg, #1e3a8a, #020617)",
-          clipPath: "polygon(160% 0%, 100% 0%, 100% 100%, 0% 100%)",
-          zIndex: 0,
-        }}
-      />
+    <section id="contact" className="contact-section">
 
-      {/* CONTENT */}
-      <div style={{ position: "relative", zIndex: 1 }}>
-        {/* TITLE */}
-        <motion.h2
-          initial={{ opacity: 0, y: 60 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1 }}
-          style={{
-            fontSize: "2.6rem",
-            textAlign: "center",
-            fontWeight: 800,
-          }}
-        >
-          Let's Connect
-        </motion.h2>
+      <div className="contact-container">
 
-        {/* CONTACT CARD */}
+        {/* ================= SECTION HEADING ================= */}
+
         <motion.div
-          initial={{ opacity: 0, y: 60 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1.1 }}
-          style={{
-            maxWidth: "720px",
-            margin: "50px auto 0",
-            background: "#020617",
-            borderRadius: "20px",
-            padding: "36px",
-            boxShadow: "0 25px 60px rgba(15,23,42,0.85)",
-            border: "1px solid #1e293b",
-            textAlign: "center",
-          }}
+          className="about-heading"
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
         >
-          {/* TEXT */}
-          <p
-            style={{
-              fontSize: "1.15rem",
-              color: "#cbd5f5",
-              marginBottom: "12px",
-            }}
-          >
-            Open to full-time opportunities, freelance projects, and
-            collaboration work.
+
+          <span className="about-eyebrow">
+            GET IN TOUCH
+          </span>
+
+          <h2>Let's Connect</h2>
+
+          <div className="about-title-line" />
+
+          <p>
+            Have an opportunity or a project in mind?
+            Let's discuss.
           </p>
 
-          <p
-            style={{
-              fontSize: "1.1rem",
-              color: "#94a3b8",
-              marginBottom: "24px",
-            }}
-          >
-            Feel free to reach out — I usually respond within 24 hours.
-          </p>
-
-          {/* CONTACT DETAILS */}
-          <div
-            style={{
-              marginBottom: "28px",
-              lineHeight: 1.8,
-            }}
-          >
-            <p style={{ color: "#38bdf8", fontWeight: 600 }}>
-              📧 subbaraokunchala1128@gmail.com
-            </p>
-
-            <p style={{ color: "#38bdf8", fontWeight: 600 }}>
-              📱 +91 8501892849
-            </p>
-          </div>
-
-          {/* BUTTON */}
-          <motion.a
-            href="mailto:subbaraokunchala1128@gmail.com"
-            whileHover={{ scale: 1.08 }}
-            whileTap={{ scale: 0.95 }}
-            style={{
-              display: "inline-block",
-              padding: "14px 36px",
-              borderRadius: "14px",
-              background: "#6366f1",
-              color: "#fff",
-              fontWeight: 600,
-              textDecoration: "none",
-              boxShadow: "0 20px 40px rgba(99,102,241,0.4)",
-            }}
-          >
-            Send Email
-          </motion.a>
         </motion.div>
 
-        {/* FOOTER */}
-        <p
-          style={{
-            marginTop: "40px",
-            textAlign: "center",
-            fontSize: "0.9rem",
-            color: "#e5e7eb",
-          }}
+        {/* ================= CONTACT LAYOUT ================= */}
+
+        <motion.div
+          className="contact-layout"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
         >
-          © {new Date().getFullYear()} Subbarao Kunchala • Built with React & Framer Motion
-        </p>
+
+          {/* ================= LEFT CONTACT CARD ================= */}
+
+          <motion.article
+            className="contact-intro-card"
+            variants={fadeUp}
+          >
+
+            <div
+              className="contact-main-icon"
+              aria-hidden="true"
+            >
+              🤝
+            </div>
+
+            <span className="contact-eyebrow">
+              PROFESSIONAL COLLABORATION
+            </span>
+
+            <h3>
+              Let's Build Something
+              <span> Great Together.</span>
+            </h3>
+
+            <p className="contact-intro-description">
+              I'm interested in opportunities involving
+              Python Full Stack Development, backend
+              engineering, secure REST APIs, cloud
+              technologies and scalable application design.
+            </p>
+
+            <p className="contact-intro-description">
+              Feel free to connect with me to discuss
+              professional opportunities, freelance projects
+              or technical collaborations.
+            </p>
+
+            <div className="contact-card-divider" />
+
+            <h4>Areas of Interest</h4>
+
+            <ul className="contact-opportunities">
+
+              {opportunities.map((opportunity) => (
+
+                <li key={opportunity}>
+
+                  <span
+                    className="contact-check"
+                    aria-hidden="true"
+                  >
+                    ✓
+                  </span>
+
+                  {opportunity}
+
+                </li>
+
+              ))}
+
+            </ul>
+
+            {email.includes("@") && (
+
+              <motion.a
+                href={`mailto:${email}`}
+                className="contact-primary-btn"
+                whileHover={
+                  reduceMotion ? {} : { y: -3 }
+                }
+                whileTap={
+                  reduceMotion ? {} : { scale: 0.97 }
+                }
+              >
+
+                <span>✉ Send Email</span>
+
+                <span aria-hidden="true">→</span>
+
+              </motion.a>
+
+            )}
+
+          </motion.article>
+
+          {/* ================= RIGHT CONTACT CARDS ================= */}
+
+          <motion.div
+            className="contact-details-grid"
+            variants={staggerContainer}
+          >
+
+            {contactDetails.map((contact) => (
+
+              <motion.a
+                key={contact.title}
+                href={contact.href}
+                target={
+                  contact.external ? "_blank" : undefined
+                }
+                rel={
+                  contact.external
+                    ? "noopener noreferrer"
+                    : undefined
+                }
+                className="contact-detail-card"
+                variants={fadeUp}
+                whileHover={
+                  reduceMotion ? {} : { y: -4 }
+                }
+              >
+
+                <div
+                  className="contact-detail-icon"
+                  aria-hidden="true"
+                >
+                  {contact.icon}
+                </div>
+
+                <div className="contact-detail-content">
+
+                  <span className="contact-detail-label">
+                    {contact.title}
+                  </span>
+
+                  <h4>{contact.value}</h4>
+
+                  <p>{contact.description}</p>
+
+                </div>
+
+                <span
+                  className="contact-arrow"
+                  aria-hidden="true"
+                >
+                  ↗
+                </span>
+
+              </motion.a>
+
+            ))}
+
+          </motion.div>
+
+        </motion.div>
+
+        {/* ================= FOOTER ================= */}
+
+        <footer className="portfolio-footer">
+
+          <div className="portfolio-footer-top">
+
+            {/* FOOTER BRAND */}
+
+            <div className="portfolio-footer-brand">
+
+              <h3>Subbarao Kunchala</h3>
+
+              <p>Python Full Stack Developer</p>
+
+              <span>
+                Full Stack · Cloud · System Design
+              </span>
+
+            </div>
+
+            {/* FOOTER NAVIGATION */}
+
+            <nav
+              className="portfolio-footer-nav"
+              aria-label="Footer navigation"
+            >
+
+              <a href="#about">About</a>
+
+              <a href="#experience">Experience</a>
+
+              <a href="#skills">Skills</a>
+
+              <a href="#projects">Projects</a>
+
+            </nav>
+
+            {/* BACK TO TOP */}
+
+            <motion.button
+              type="button"
+              className="contact-back-top"
+              onClick={scrollToTop}
+              whileHover={
+                reduceMotion ? {} : { y: -4 }
+              }
+              aria-label="Scroll back to top"
+              title="Back to top"
+            >
+              ↑
+            </motion.button>
+
+          </div>
+
+          <div className="portfolio-footer-divider" />
+
+          <div className="portfolio-footer-bottom">
+
+            <p>
+              © {new Date().getFullYear()} Subbarao Kunchala.
+              All rights reserved.
+            </p>
+
+            <p>
+              Built with
+              <span> React </span>
+              &amp;
+              <span> Framer Motion</span>
+            </p>
+
+          </div>
+
+        </footer>
+
       </div>
+
     </section>
   );
 }
